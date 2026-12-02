@@ -243,7 +243,7 @@
     return SCRIPT_DATA.objections || [];
   }
 
-  const SCRIPT_SCHEMA_VERSION = '6.3';
+  const SCRIPT_SCHEMA_VERSION = '6.4';
 
   function loadDataForCurrentMode() {
     try {

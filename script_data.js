@@ -72,7 +72,7 @@ const SCRIPT_DATA = {
         "section": "5. S — Origin & 50% Fallout Bleed (4:45 - 5:45) — [Slides 3–7]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "[Slides 3–6] We started as Volve Media, an automotive ad agency. Our ads worked—R17 to R20 a lead, which your marketing team will tell you is rare—and we delivered cars for stores across SA.\n\n[Slide 7] Yet over 50% of those leads were still getting declined for finance. Everyone told us, 'That's just industry standard.'\n\nLook at the SA data: over 49% of South Africans are financially illiterate, which lines up 1-for-1 with your rejection rate.\n\nYou cannot advertise your way out of a credit problem. Double your ad spend tomorrow, and half your leads still get declined.",
+        "text": "[Slides 3–6] We started as Volve Media, an automotive ad agency. Our ads worked—R17 to R20 a lead, which your marketing team will tell you is rare—and we delivered cars for stores across SA.\n\n[Slide 7] Yet over 50% of those leads were still getting declined for finance. Everyone told us, 'That's just industry standard.'\n\nLook at the SA data: over 49% of South Africans are financially illiterate, which lines up 1-for-1 with your rejection rate.\n\nYou cannot advertise your way out of a credit problem. Double your ad spend tomorrow, and half your leads still get declined. I'll explain why later.",
         "cue": "Prospect nods—they know higher ad spend just feeds more Signio declines.",
         "stageNote": "Slides 3–6 (Intro & Deliveries) -> Slide 7 (50% Fallout Bleed).",
         "_isCustomEdited": true
@@ -84,7 +84,7 @@ const SCRIPT_DATA = {
         "section": "5. S — Math, Risk & The 3 Bank Questions (5:45 - 7:00) — [Slides 8–9]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "[Slide 8] We used to think bank underwriting was a black box. It's not—it's pure math and risk management. Banks make R0 when they decline your buyer; they want to lend, they just need proof they'll be paid back.\n\n[Slide 9] Their algorithm asks 3 exact questions:\n\n1. The Debt Question: Who do they owe, and are there unpaid arrears?\n2. The Bread Question: After paying everyone, is there enough room for the car installment and bread on the table for 30 days?\n3. The Conduct Question: How do they live with money day-to-day—bounced debits and overdraft, or clean 90-day statements?\n\nFail even one, and Signio kicks them out.\n\nBefore I show you how we fix them, let's look at who can actually be rescued in the first place.",
+        "text": "[Slide 8] We used to think bank underwriting was a black box. It's not—it's pure math and risk management. Banks make R0 when they decline your buyer; they want to lend, they just need proof they'll be paid back.\n\n[Slide 9] The banks ask 3 exact questions:\n\n1. The Debt Question: Who do they owe, and are there unpaid arrears?\n2. The Bread Question: After paying everyone, is there enough room for the car installment and bread on the table for 30 days?\n3. The Conduct Question: How do they live with money day-to-day—bounced debits and overdraft, or clean 90-day statements?\n\nFail even one, and Signio kicks them out.\n\nBefore I show you how we fix them, let's look at who can actually be rescued in the first place.",
         "cue": "Prospect recognizes the 3 exact bank gates.",
         "stageNote": "Slide 8 (Math & Risk) -> Slide 9 (3 Bank Questions). Count 1, 2, 3 on your hands.",
         "_isCustomEdited": true
@@ -96,7 +96,7 @@ const SCRIPT_DATA = {
         "section": "5. S — The Two Buckets (7:00 - 7:45) — [Slide 10]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "Not every decline can be saved. Day one, our desk splits every file into two buckets:\n\n• Bucket 1 — Unrecoverable (Filtered Out): Formal Debt Review, active Admin Orders, active Court Judgments—legally barred from credit—plus anyone who needs longer than a 6-month process (typically earning under R10k–R11k). We don't touch them or waste your time.\n\n• Bucket 2 — Recoverable: Buyers on a 1–6 month timeline with missed payments, a dirty bank statement, or behind on a few payments. That's the only bucket we work in.\n\nNow, before we look at the 3 types of recoverable leads, how does Credit Builder Flow actually work?",
+        "text": "Not every decline can be saved. Day one, our desk splits every file into two buckets:\n\n• Bucket 1 — Unrecoverable (Filtered Out): Formal Debt Review, active Admin Orders, active Court Judgments—legally barred from credit—plus anyone who needs longer than a 6-month process (typically earning under R10k–R11k). We don't touch them or waste your time.\n\n• Bucket 2 — Recoverable: Buyers on a 1–6 month timeline with missed payments, a dirty bank statement, or behind on a few payments. That's the only bucket we work in. Now, out of Bucket 2, there are 3 types of leads we're going to receive from your dealership—but before we look at those, how does Credit Builder Flow actually work?",
         "cue": "Prospect: 'Good, they filter out debt-review and under-threshold buyers.'",
         "stageNote": "Slide 10 (The Two Buckets). Firm boundary before jumping to Slide 11.",
         "_isCustomEdited": true
@@ -108,7 +108,7 @@ const SCRIPT_DATA = {
         "section": "5. S — How CBF Clears All 3 Bank Gates (7:45 - 8:30) — [Slide 11]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "The secret recipe is simple: we get your declined buyer to live for 90 days as if they already qualify for financing.\n\nWhat does a finance-ready profile look like?\n1. Zero bureau arrears — blocking accounts settled and updated.\n2. Aligned affordability math — DTI, LTV, and CTI inside bank scorecards.\n3. Three consecutive prime-grade 90-day bank statements — zero bounced debits, no overdraft living, growing balance.\n\nNow let's look at how that plays out across our 3 real-world timelines.",
+        "text": "The secret recipe is simple: we get your declined buyer to live for 90 days as if they already qualify for financing.\n\nNow the question is: what does someone who qualifies for financing actually look like? As you already know:\n1. Zero bureau arrears — blocking accounts settled and updated.\n2. Aligned affordability math — DTI, LTV, and CTI inside bank scorecards.\n3. Three consecutive prime-grade 90-day bank statements — zero bounced debits, no overdraft living, growing balance.\n\nNow let's look at how that plays out across our 3 real-world timelines.",
         "cue": "Prospect follows the 3-gate progression cleanly.",
         "stageNote": "Slide 11 (How CBF Clears All 3 Bank Gates). Bridge straight to Slide 12.",
         "_isCustomEdited": true
@@ -132,7 +132,7 @@ const SCRIPT_DATA = {
         "section": "5. S — Zero-Lift Desk Reality (10:30 - 11:15) — [Slide 16 + App Screenshot]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "Here's all your F&I team does:\n\n1. Send your store's referral link on a Signio decline—10 seconds.\n2. We handle 100% of recovery off-site—arrears, DTI, and 90-day statements.\n3. We pre-calculate and structure the deal inside the CBF app [point to screenshot]—so your F&I already sees the exact passing CTI, DTI, and surplus numbers.\n4. You just plug those structured numbers into Signio and deliver the car.\n\nSend a link → take the pre-structured deal → deliver the vehicle.",
+        "text": "Now, our goal is not to add extra work to your desk—your plate is already full. Our goal is actually to remove work from your plate. Here's all your F&I team does:\n\n1. Send your store's referral link on a Signio decline—10 seconds.\n2. We handle 100% of recovery off-site—arrears, DTI, and 90-day statements.\n3. We pre-calculate and structure the deal inside the CBF app [point to screenshot]—so your F&I already sees the exact passing CTI, DTI, and surplus numbers.\n4. You just plug those structured numbers into Signio and deliver the car.\n\nSend a link → take the pre-structured deal → deliver the vehicle.",
         "cue": "Prospect sees the CBF app pre-calculation screenshot—zero guesswork for F&I.",
         "stageNote": "Slide 16 (Zero-Lift Desk Reality + App Screenshot).",
         "_isCustomEdited": true
@@ -1139,7 +1139,7 @@ const SCRIPT_DATA = {
       "section": "5. S — Origin & 50% Fallout Bleed (4:45 - 5:45) — [Slides 3–7]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "[Slides 3–6] We started as Volve Media, an automotive ad agency. Our ads worked—R17 to R20 a lead, which your marketing team will tell you is rare—and we delivered cars for stores across SA.\n\n[Slide 7] Yet over 50% of those leads were still getting declined for finance. Everyone told us, 'That's just industry standard.'\n\nLook at the SA data: over 49% of South Africans are financially illiterate, which lines up 1-for-1 with your rejection rate.\n\nYou cannot advertise your way out of a credit problem. Double your ad spend tomorrow, and half your leads still get declined.",
+      "text": "[Slides 3–6] We started as Volve Media, an automotive ad agency. Our ads worked—R17 to R20 a lead, which your marketing team will tell you is rare—and we delivered cars for stores across SA.\n\n[Slide 7] Yet over 50% of those leads were still getting declined for finance. Everyone told us, 'That's just industry standard.'\n\nLook at the SA data: over 49% of South Africans are financially illiterate, which lines up 1-for-1 with your rejection rate.\n\nYou cannot advertise your way out of a credit problem. Double your ad spend tomorrow, and half your leads still get declined. I'll explain why later.",
       "cue": "Prospect nods—they know higher ad spend just feeds more Signio declines.",
       "stageNote": "Slides 3–6 (Intro & Deliveries) -> Slide 7 (50% Fallout Bleed).",
       "_isCustomEdited": true
@@ -1151,7 +1151,7 @@ const SCRIPT_DATA = {
       "section": "5. S — Math, Risk & The 3 Bank Questions (5:45 - 7:00) — [Slides 8–9]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "[Slide 8] We used to think bank underwriting was a black box. It's not—it's pure math and risk management. Banks make R0 when they decline your buyer; they want to lend, they just need proof they'll be paid back.\n\n[Slide 9] Their algorithm asks 3 exact questions:\n\n1. The Debt Question: Who do they owe, and are there unpaid arrears?\n2. The Bread Question: After paying everyone, is there enough room for the car installment and bread on the table for 30 days?\n3. The Conduct Question: How do they live with money day-to-day—bounced debits and overdraft, or clean 90-day statements?\n\nFail even one, and Signio kicks them out.\n\nBefore I show you how we fix them, let's look at who can actually be rescued in the first place.",
+      "text": "[Slide 8] We used to think bank underwriting was a black box. It's not—it's pure math and risk management. Banks make R0 when they decline your buyer; they want to lend, they just need proof they'll be paid back.\n\n[Slide 9] The banks ask 3 exact questions:\n\n1. The Debt Question: Who do they owe, and are there unpaid arrears?\n2. The Bread Question: After paying everyone, is there enough room for the car installment and bread on the table for 30 days?\n3. The Conduct Question: How do they live with money day-to-day—bounced debits and overdraft, or clean 90-day statements?\n\nFail even one, and Signio kicks them out.\n\nBefore I show you how we fix them, let's look at who can actually be rescued in the first place.",
       "cue": "Prospect recognizes the 3 exact bank gates.",
       "stageNote": "Slide 8 (Math & Risk) -> Slide 9 (3 Bank Questions). Count 1, 2, 3 on your hands.",
       "_isCustomEdited": true
@@ -1163,7 +1163,7 @@ const SCRIPT_DATA = {
       "section": "5. S — The Two Buckets (7:00 - 7:45) — [Slide 10]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "Not every decline can be saved. Day one, our desk splits every file into two buckets:\n\n• Bucket 1 — Unrecoverable (Filtered Out): Formal Debt Review, active Admin Orders, active Court Judgments—legally barred from credit—plus anyone who needs longer than a 6-month process (typically earning under R10k–R11k). We don't touch them or waste your time.\n\n• Bucket 2 — Recoverable: Buyers on a 1–6 month timeline with missed payments, a dirty bank statement, or behind on a few payments. That's the only bucket we work in.\n\nNow, before we look at the 3 types of recoverable leads, how does Credit Builder Flow actually work?",
+      "text": "Not every decline can be saved. Day one, our desk splits every file into two buckets:\n\n• Bucket 1 — Unrecoverable (Filtered Out): Formal Debt Review, active Admin Orders, active Court Judgments—legally barred from credit—plus anyone who needs longer than a 6-month process (typically earning under R10k–R11k). We don't touch them or waste your time.\n\n• Bucket 2 — Recoverable: Buyers on a 1–6 month timeline with missed payments, a dirty bank statement, or behind on a few payments. That's the only bucket we work in. Now, out of Bucket 2, there are 3 types of leads we're going to receive from your dealership—but before we look at those, how does Credit Builder Flow actually work?",
       "cue": "Prospect: 'Good, they filter out debt-review and under-threshold buyers.'",
       "stageNote": "Slide 10 (The Two Buckets). Firm boundary before jumping to Slide 11.",
       "_isCustomEdited": true
@@ -1175,7 +1175,7 @@ const SCRIPT_DATA = {
       "section": "5. S — How CBF Clears All 3 Bank Gates (7:45 - 8:30) — [Slide 11]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "The secret recipe is simple: we get your declined buyer to live for 90 days as if they already qualify for financing.\n\nWhat does a finance-ready profile look like?\n1. Zero bureau arrears — blocking accounts settled and updated.\n2. Aligned affordability math — DTI, LTV, and CTI inside bank scorecards.\n3. Three consecutive prime-grade 90-day bank statements — zero bounced debits, no overdraft living, growing balance.\n\nNow let's look at how that plays out across our 3 real-world timelines.",
+      "text": "The secret recipe is simple: we get your declined buyer to live for 90 days as if they already qualify for financing.\n\nNow the question is: what does someone who qualifies for financing actually look like? As you already know:\n1. Zero bureau arrears — blocking accounts settled and updated.\n2. Aligned affordability math — DTI, LTV, and CTI inside bank scorecards.\n3. Three consecutive prime-grade 90-day bank statements — zero bounced debits, no overdraft living, growing balance.\n\nNow let's look at how that plays out across our 3 real-world timelines.",
       "cue": "Prospect follows the 3-gate progression cleanly.",
       "stageNote": "Slide 11 (How CBF Clears All 3 Bank Gates). Bridge straight to Slide 12.",
       "_isCustomEdited": true
@@ -1199,7 +1199,7 @@ const SCRIPT_DATA = {
       "section": "5. S — Zero-Lift Desk Reality (10:30 - 11:15) — [Slide 16 + App Screenshot]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "Here's all your F&I team does:\n\n1. Send your store's referral link on a Signio decline—10 seconds.\n2. We handle 100% of recovery off-site—arrears, DTI, and 90-day statements.\n3. We pre-calculate and structure the deal inside the CBF app [point to screenshot]—so your F&I already sees the exact passing CTI, DTI, and surplus numbers.\n4. You just plug those structured numbers into Signio and deliver the car.\n\nSend a link → take the pre-structured deal → deliver the vehicle.",
+      "text": "Now, our goal is not to add extra work to your desk—your plate is already full. Our goal is actually to remove work from your plate. Here's all your F&I team does:\n\n1. Send your store's referral link on a Signio decline—10 seconds.\n2. We handle 100% of recovery off-site—arrears, DTI, and 90-day statements.\n3. We pre-calculate and structure the deal inside the CBF app [point to screenshot]—so your F&I already sees the exact passing CTI, DTI, and surplus numbers.\n4. You just plug those structured numbers into Signio and deliver the car.\n\nSend a link → take the pre-structured deal → deliver the vehicle.",
       "cue": "Prospect sees the CBF app pre-calculation screenshot—zero guesswork for F&I.",
       "stageNote": "Slide 16 (Zero-Lift Desk Reality + App Screenshot).",
       "_isCustomEdited": true
