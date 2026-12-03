@@ -14,7 +14,7 @@ const SCRIPT_DATA = {
       "monthly_bleed": 500000,
       "annual_bleed": 6000000,
       "recovered_units": 5,
-      "recovered_revenue": 70000
+      "recovered_revenue": 100000
     },
     "blocks": [
       {
@@ -60,7 +60,7 @@ const SCRIPT_DATA = {
         "section": "4. O — Overview & Recovery Bridge (3:30 - 4:45) — [Slide 2: Recovery Side]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "1. What are you guys currently doing to solve this?\n2. Are you actively looking for a solution right now?\n3. What have you tried in the past, and why didn't it stick?\n\nMakes sense. Look at the green side: in our live pipeline, at least 50% of referred declines qualify and sign up. Even conservatively, recovering just {{recovered_units}} of those {{declined_units}} dead files a month puts {{recovered_revenue}} net profit (after our R6k fee) back on your floor.\n\nLet's jump into the deck—I'll show you why not all {{monthly_bleed}} can be saved, and exactly how we recover the portion that can.",
+        "text": "1. What are you guys currently doing to solve this?\n2. Are you actively looking for a solution right now?\n3. What have you tried in the past, and why didn't it stick?\n\nMakes sense. Look at the green side: in our live pipeline, at least 50% of referred declines qualify and sign up. Even conservatively, recovering just {{recovered_units}} of those {{declined_units}} dead files a month puts {{recovered_revenue}} back on your floor.\n\nLet's jump into the deck—I'll show you why not all {{monthly_bleed}} can be saved, and exactly how we recover the portion that can.",
         "cue": "Prospect says: 'Let's see how it works.'",
         "stageNote": "Slide 2 (Recovery KPI). Bridge cleanly into Slide 3.",
         "_isCustomEdited": true
@@ -168,7 +168,7 @@ const SCRIPT_DATA = {
         "section": "6. E — The 3 Decisions on the Table (13:00 - 14:00) — [Slide 18]",
         "type": "rep",
         "speaker": "Rep",
-        "text": "There are really only 3 decisions on the table today:\n\n• Decision 1 — Do nothing: Nothing changes. You keep losing the same leads and {{monthly_bleed}} every month.\n• Decision 2 — Test us, and we fall flat: We fail to recover a single deal. Because there are R0 fees and zero F&I workload, you lose R0. Exact same spot you're in today.\n• Decision 3 — It works as shown: We clear the blockers on your {{declined_units}} monthly declines, put {{recovered_units}} extra deals back on your floor, and capture {{recovered_revenue}} a month in net profit (after our R6k fee) you'd already written off.\n\nDecisions 1 and 2 have the exact same downside: zero loss. Decision 3 is the only one with upside.",
+        "text": "There are really only 3 decisions on the table today:\n\n• Decision 1 — Do nothing: Nothing changes. You keep losing the same leads and {{monthly_bleed}} every month.\n• Decision 2 — Test us, and we fall flat: We fail to recover a single deal. Because there are R0 fees and zero F&I workload, you lose R0. Exact same spot you're in today.\n• Decision 3 — It works as shown: We clear the blockers on your {{declined_units}} monthly declines, put {{recovered_units}} extra deals back on your floor, and capture {{recovered_revenue}} a month you'd already written off.\n\nDecisions 1 and 2 have the exact same downside: zero loss. Decision 3 is the only one with upside.",
         "cue": "Deliver all 3 cleanly without pausing for permission.",
         "stageNote": "Slide 18 (3 Decisions on the Table). Hold eye contact.",
         "_isCustomEdited": true
@@ -1081,7 +1081,7 @@ const SCRIPT_DATA = {
     "recoveredUnits": 5,
     "monthlyBleed": 500000,
     "annualBleed": 6000000,
-    "recoveredRevenue": 70000
+    "recoveredRevenue": 100000
   },
   "blocks": [
     {
@@ -1127,7 +1127,7 @@ const SCRIPT_DATA = {
       "section": "4. O — Overview & Recovery Bridge (3:30 - 4:45) — [Slide 2: Recovery Side]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "1. What are you guys currently doing to solve this?\n2. Are you actively looking for a solution right now?\n3. What have you tried in the past, and why didn't it stick?\n\nMakes sense. Look at the green side: in our live pipeline, at least 50% of referred declines qualify and sign up. Even conservatively, recovering just {{recovered_units}} of those {{declined_units}} dead files a month puts {{recovered_revenue}} net profit (after our R6k fee) back on your floor.\n\nLet's jump into the deck—I'll show you why not all {{monthly_bleed}} can be saved, and exactly how we recover the portion that can.",
+      "text": "1. What are you guys currently doing to solve this?\n2. Are you actively looking for a solution right now?\n3. What have you tried in the past, and why didn't it stick?\n\nMakes sense. Look at the green side: in our live pipeline, at least 50% of referred declines qualify and sign up. Even conservatively, recovering just {{recovered_units}} of those {{declined_units}} dead files a month puts {{recovered_revenue}} back on your floor.\n\nLet's jump into the deck—I'll show you why not all {{monthly_bleed}} can be saved, and exactly how we recover the portion that can.",
       "cue": "Prospect says: 'Let's see how it works.'",
       "stageNote": "Slide 2 (Recovery KPI). Bridge cleanly into Slide 3.",
       "_isCustomEdited": true
@@ -1235,7 +1235,7 @@ const SCRIPT_DATA = {
       "section": "6. E — The 3 Decisions on the Table (13:00 - 14:00) — [Slide 18]",
       "type": "rep",
       "speaker": "Rep",
-      "text": "There are really only 3 decisions on the table today:\n\n• Decision 1 — Do nothing: Nothing changes. You keep losing the same leads and {{monthly_bleed}} every month.\n• Decision 2 — Test us, and we fall flat: We fail to recover a single deal. Because there are R0 fees and zero F&I workload, you lose R0. Exact same spot you're in today.\n• Decision 3 — It works as shown: We clear the blockers on your {{declined_units}} monthly declines, put {{recovered_units}} extra deals back on your floor, and capture {{recovered_revenue}} a month in net profit (after our R6k fee) you'd already written off.\n\nDecisions 1 and 2 have the exact same downside: zero loss. Decision 3 is the only one with upside.",
+      "text": "There are really only 3 decisions on the table today:\n\n• Decision 1 — Do nothing: Nothing changes. You keep losing the same leads and {{monthly_bleed}} every month.\n• Decision 2 — Test us, and we fall flat: We fail to recover a single deal. Because there are R0 fees and zero F&I workload, you lose R0. Exact same spot you're in today.\n• Decision 3 — It works as shown: We clear the blockers on your {{declined_units}} monthly declines, put {{recovered_units}} extra deals back on your floor, and capture {{recovered_revenue}} a month you'd already written off.\n\nDecisions 1 and 2 have the exact same downside: zero loss. Decision 3 is the only one with upside.",
       "cue": "Deliver all 3 cleanly without pausing for permission.",
       "stageNote": "Slide 18 (3 Decisions on the Table). Hold eye contact.",
       "_isCustomEdited": true
