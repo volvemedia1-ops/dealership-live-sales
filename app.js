@@ -33,7 +33,7 @@
       recoveredUnits: 5,
       monthlyBleed: 500000,
       annualBleed: 6000000,
-      recoveredRevenue: 100000
+      recoveredRevenue: 70000
     },
 
     // CBF Subprime Risk Tax Math
@@ -243,7 +243,7 @@
     return SCRIPT_DATA.objections || [];
   }
 
-  const SCRIPT_SCHEMA_VERSION = '6.4';
+  const SCRIPT_SCHEMA_VERSION = '6.5';
 
   function loadDataForCurrentMode() {
     try {
@@ -1606,7 +1606,7 @@
     const declinedUnits = Math.round(apps * (declineRate / 100));
     const monthlyBleed = declinedUnits * avgMargin;
     const annualBleed = monthlyBleed * 12;
-    const recRevenue = recUnits * avgMargin;
+    const recRevenue = recUnits * Math.max(0, avgMargin - 6000);
 
     state.math.monthlyApps = apps;
     state.math.declineRate = declineRate;
