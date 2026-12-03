@@ -2872,3 +2872,205 @@ body.mode-coldcall .script-block.active-block .block-text {
   background: var(--cbf-panel) !important;
 }
 
+/* =========================================================================
+   COCKPIT UPGRADES: DEAL CONTEXT, DECK SYNC, SLIDE JUMPS, ZEN MODE & RECAP
+   ========================================================================= */
+.deal-ctx-hint {
+  font-size: 10px;
+  color: var(--cbf-accent);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.deal-ctx-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.deal-ctx-grid .calc-input {
+  padding: 6px 8px !important;
+  font-size: 12.5px !important;
+}
+
+.deck-sync-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  margin-bottom: 10px;
+}
+
+.btn-launch-deck {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34D399;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.btn-launch-deck:hover {
+  background: rgba(16, 185, 129, 0.28);
+  color: #ffffff;
+}
+
+.deck-autosync-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--cbf-text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.deck-autosync-label input {
+  accent-color: #10B981;
+  cursor: pointer;
+}
+
+.deck-sync-status {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cbf-muted);
+}
+
+.deck-sync-status.linked {
+  color: #34D399;
+}
+
+.calc-gain-summary {
+  margin-top: 8px;
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.calc-gain-text {
+  font-size: 11px;
+  color: var(--cbf-muted);
+  font-weight: 600;
+}
+
+.calc-gain-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: #34D399;
+}
+
+.slide-jump-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-left: 8px;
+}
+
+.slide-jump-pill {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34D399;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.slide-jump-pill:hover,
+.slide-jump-pill.active-slide {
+  background: #10B981;
+  color: #062118;
+  border-color: #10B981;
+}
+
+.btn-copy-recap {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #34D399 !important;
+}
+
+.btn-zen-toggle.active {
+  background: var(--cbf-accent) !important;
+  color: #1A1305 !important;
+  border-color: var(--cbf-accent) !important;
+}
+
+body.zen-mode .sidebar-hud {
+  display: none !important;
+}
+
+body.zen-mode .cockpit-container {
+  grid-template-columns: 1fr !important;
+}
+
+body.zen-mode .btn-expand-sidebar {
+  display: inline-flex !important;
+}
+
+body.zen-mode .teleprompter-viewport {
+  padding: 0 32px !important;
+}
+
+.shortcuts-modal-card {
+  max-width: 560px !important;
+  padding: 24px 28px !important;
+}
+
+.shortcuts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.shortcuts-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cbf-text);
+  margin: 0;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cbf-line);
+  font-size: 12.5px;
+  color: var(--cbf-text);
+}
+
+.shortcut-row kbd {
+  background: var(--cbf-bg);
+  border: 1px solid var(--cbf-line);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cbf-accent);
+  white-space: nowrap;
+}

@@ -68,7 +68,25 @@
     },
 
     // Active Objection Slot
-    activeObjectionId: null
+    activeObjectionId: null,
+
+    // Deal Context (Live [Name] & [Dealership] fill-in)
+    deal: {
+      prospectName: '',
+      dealershipName: ''
+    },
+
+    // Pitch Deck Live Sync
+    deckSync: {
+      autoSync: true,
+      linked: false,
+      currentSlide: 1,
+      deckWin: null,
+      channel: null
+    },
+
+    isZenMode: false,
+    triggeredObjections: []
   };
 
   // =========================================================================
@@ -243,7 +261,7 @@
     return SCRIPT_DATA.objections || [];
   }
 
-  const SCRIPT_SCHEMA_VERSION = '6.4';
+  const SCRIPT_SCHEMA_VERSION = '6.6';
 
   function loadDataForCurrentMode() {
     try {
@@ -536,6 +554,12 @@
       html = html.replace(/\{\{risk_tax_total\}\}/g, `<span class="token" data-token="risk_tax_total">${formatRand(state.cbfRiskTax.totalTax)}</span>`);
     }
 
+    // Deal Context Tokens ([Name], [DP Name], [DP], [Prospect Name], [Dealership Name], [Dealership])
+    const pName = (state.deal && state.deal.prospectName && state.deal.prospectName.trim()) ? escapeHtml(state.deal.prospectName.trim()) : '[Name]';
+    const dName = (state.deal && state.deal.dealershipName && state.deal.dealershipName.trim()) ? escapeHtml(state.deal.dealershipName.trim()) : '[Dealership]';
+    html = html.replace(/\[(Prospect Name|DP Name|Name|DP)\]/g, `<span class="token" data-token="prospect_name" data-default="[$1]">${pName === '[Name]' ? '[$1]' : pName}</span>`);
+    html = html.replace(/\[(Dealership Name|Dealership)\]/g, `<span class="token" data-token="dealership_name" data-default="[$1]">${dName === '[Dealership]' ? '[$1]' : dName}</span>`);
+
     return html;
   }
 
@@ -654,6 +678,108 @@
     return result.join('\n');
   }
 
+  const CLOSER_SLIDE_MAP = {
+    'intro-frame': [1],
+    'clarify-why-now': [2],
+    'label-problem-bleed': [2],
+    'overview-past-attempts': [2],
+    'vacation-origin-mission': [3, 4, 5, 6, 7],
+    'vacation-core-philosophy': [8, 9],
+    'vacation-two-buckets': [10],
+    'vacation-cbf-mechanism': [11],
+    'vacation-three-timelines': [12, 13, 14, 15],
+    'vacation-zero-lift': [16],
+    'vacation-commercials': [17],
+    'close-authority-check': [18],
+    'close-three-decisions': [18],
+    'close-sandbox-pilot-lock': [19],
+    'vacation-exclusivity': [20]
+  };
+
+  function getSlidesForBlock(block) {
+    if (!block) return [];
+    if (CLOSER_SLIDE_MAP[block.id]) return CLOSER_SLIDE_MAP[block.id];
+    const m = (block.section || '').match(/Slide[s]?\s+(\d+)(?:\s*[–-]\s*(\d+))?/i);
+    if (m) {
+      const start = parseInt(m[1], 10);
+      const end = m[2] ? parseInt(m[2], 10) : start;
+      const arr = [];
+      for (let s = start; s <= end && arr.length < 8; s++) arr.push(s);
+      return arr;
+    }
+    return [];
+  }
+
+  function postToPitchDeck(payload) {
+    try {
+      if (state.deckSync.channel) {
+        state.deckSync.channel.postMessage(payload);
+      }
+    } catch (e) {}
+    try {
+      if (state.deckSync.deckWin && !state.deckSync.deckWin.closed) {
+        state.deckSync.deckWin.postMessage(payload, '*');
+      }
+    } catch (e) {}
+  }
+
+  function updateDeckSyncStatus(linked) {
+    state.deckSync.linked = !!linked;
+    const statusEl = document.getElementById('deck-sync-status');
+    if (statusEl) {
+      statusEl.textContent = linked ? '● Deck Linked' : '○ Stand-by';
+      statusEl.classList.toggle('linked', !!linked);
+    }
+  }
+
+  function syncSlideToDeck(slideNum) {
+    if (!slideNum) return;
+    state.deckSync.currentSlide = slideNum;
+    postToPitchDeck({ type: 'cbf-sync-slide', slide: slideNum });
+    document.querySelectorAll('.slide-jump-pill').forEach(pill => {
+      pill.classList.toggle('active-slide', parseInt(pill.dataset.slide, 10) === slideNum);
+    });
+  }
+
+  function syncMathToDeck() {
+    postToPitchDeck({
+      type: 'cbf-sync-math',
+      monthlyApps: state.math.monthlyApps,
+      declineRate: state.math.declineRate,
+      avgMargin: state.math.avgMargin,
+      recoveredUnits: state.math.recoveredUnits
+    });
+  }
+
+  function getDeckUrl() {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return 'https://volvemedia1-ops.github.io/dealership-pitch-deck/live.html';
+    }
+    return '../dealership-pitch-deck/live.html';
+  }
+
+  function launchSyncedDeck() {
+    const win = window.open(getDeckUrl(), 'cbf_pitch_deck');
+    if (win) {
+      state.deckSync.deckWin = win;
+      updateDeckSyncStatus(true);
+      setTimeout(() => {
+        syncMathToDeck();
+        if (state.mode === 'closer') {
+          const curSlides = getSlidesForBlock(state.blocks[state.activeBlockIndex]);
+          if (curSlides.length) syncSlideToDeck(curSlides[0]);
+        }
+      }, 900);
+      setTimeout(() => {
+        syncMathToDeck();
+        if (state.mode === 'closer') {
+          const curSlides = getSlidesForBlock(state.blocks[state.activeBlockIndex]);
+          if (curSlides.length) syncSlideToDeck(curSlides[0]);
+        }
+      }, 2200);
+    }
+  }
+
   function setActiveBlock(index) {
     if (index < 0 || index >= state.blocks.length) return;
     state.activeBlockIndex = index;
@@ -667,6 +793,14 @@
     if (activeEl) {
       scrollBlockToWebcamEyeLine(activeEl);
     }
+
+    if (state.mode === 'closer' && state.deckSync.autoSync) {
+      const targetSlides = getSlidesForBlock(state.blocks[index]);
+      if (targetSlides.length) {
+        syncSlideToDeck(targetSlides[0]);
+      }
+    }
+
     renderCbfStepper();
   }
 
@@ -701,12 +835,14 @@
     const cur = state.activeBlockIndex;
     const curBlock = blocks[cur] || {};
     const curPhase = curBlock.phaseName || '';
+    const curSlides = isDealerCloser ? getSlidesForBlock(curBlock) : [];
 
     el.innerHTML = `
       <div class="stp-top">
         <span class="stp-count">
           Beat <strong>${cur + 1}</strong> of ${blocks.length}
           ${curPhase ? `&middot; <span style="color: var(--cbf-accent); font-weight: 600;">${escapeHtml(curPhase)}</span>` : ''}
+          ${curSlides.length ? `<span class="slide-jump-bar">${curSlides.map(s => `<button type="button" class="slide-jump-pill ${state.deckSync.currentSlide === s ? 'active-slide' : ''}" data-slide="${s}" title="Sync Pitch Deck to Slide ${s}">S${s}</button>`).join('')}</span>` : ''}
         </span>
         <span class="stp-nav">
           <button class="stp-btn" id="stp-back" ${cur === 0 ? 'disabled' : ''}>Back <kbd>&larr;</kbd></button>
@@ -722,6 +858,9 @@
                 let label = i + 1;
                 if (isCbfCloser && closerDotLabels[i]) {
                   label = closerDotLabels[i];
+                } else if (isDealerCloser) {
+                  const sArr = getSlidesForBlock(blocks[i]);
+                  if (sArr.length) label = `S${sArr[0]}`;
                 }
                 const title = escapeHtml(blocks[i].section || blocks[i].phaseName || '');
                 return `<button class="stp-dot ${i < cur ? 'done' : ''} ${i === cur ? 'current' : ''}" data-idx="${i}" title="${title}">${label}</button>`;
@@ -730,6 +869,10 @@
           </div>`).join('')}
       </div>`;
     el.querySelectorAll('.stp-dot').forEach(d => d.addEventListener('click', () => setActiveBlock(parseInt(d.dataset.idx, 10))));
+    el.querySelectorAll('.slide-jump-pill').forEach(p => p.addEventListener('click', (e) => {
+      e.stopPropagation();
+      syncSlideToDeck(parseInt(p.dataset.slide, 10));
+    }));
     const back = el.querySelector('#stp-back'), next = el.querySelector('#stp-next');
     if (back) back.addEventListener('click', () => stepBlock(-1));
     if (next) next.addEventListener('click', () => stepBlock(1));
@@ -787,6 +930,9 @@
     if (!obj) return;
 
     state.activeObjectionId = objId;
+    if (obj.title && !state.triggeredObjections.includes(obj.title)) {
+      state.triggeredObjections.push(obj.title);
+    }
 
     if (isFail) {
       fixedObjSlot.classList.add('is-fail-branch');
@@ -832,7 +978,7 @@
       objSlotSummary.oninput = null;
 
       objSlotScript.contentEditable = 'false';
-      objSlotScript.innerHTML = escapePreservingFormatting(obj.repScript || '').replace(/\n/g, '<br>');
+      objSlotScript.innerHTML = interpolateTokens(obj.repScript || '').replace(/\n/g, '<br>');
       objSlotScript.oninput = null;
     }
 
@@ -1034,6 +1180,7 @@
   // =========================================================================
   const fniNotesInput = document.getElementById('fni-notes-input');
   const btnCopyNotes = document.getElementById('btn-copy-notes');
+  const btnCopyRecap = document.getElementById('btn-copy-recap');
   const btnClearNotes = document.getElementById('btn-clear-notes');
   const fniNotesStatus = document.getElementById('fni-notes-status');
 
@@ -1068,6 +1215,31 @@
       });
     }
 
+    if (btnCopyRecap) {
+      btnCopyRecap.addEventListener('click', () => {
+        const prospect = (state.deal.prospectName || '').trim() || 'N/A';
+        const dealer = (state.deal.dealershipName || '').trim() || 'N/A';
+        const objs = state.triggeredObjections.length ? state.triggeredObjections.join(', ') : 'None';
+        const notes = (fniNotesInput.value || '').trim() || 'None';
+        const recap = [
+          `DEALERSHIP CALL RECAP (${new Date().toLocaleDateString('en-ZA')})`,
+          `Prospect: ${prospect} | Dealership: ${dealer}`,
+          `Pipeline: ${state.math.monthlyApps} apps/mo | ${state.math.declineRate}% declined (${state.math.declinedUnits} units) | Avg Margin: ${formatRand(state.math.avgMargin)}`,
+          `Monthly Bleed: ${formatRand(state.math.monthlyBleed)} | Target Recovery: ${state.math.recoveredUnits} units (${formatRand(state.math.recoveredRevenue)}/mo)`,
+          `Objections Raised: ${objs}`,
+          `Notes / Contact:\n${notes}`
+        ].join('\n');
+
+        navigator.clipboard.writeText(recap).then(() => {
+          btnCopyRecap.textContent = '✔ Copied!';
+          if (fniNotesStatus) fniNotesStatus.textContent = 'Full deal recap copied!';
+          setTimeout(() => { btnCopyRecap.textContent = '✨ Recap'; }, 2200);
+        }).catch(() => {
+          if (fniNotesStatus) fniNotesStatus.textContent = 'Copy blocked by browser';
+        });
+      });
+    }
+
     if (btnClearNotes) {
       btnClearNotes.addEventListener('click', () => {
         if (!fniNotesInput.value) return;
@@ -1080,6 +1252,79 @@
         }
       });
     }
+  }
+
+  function initDealContext() {
+    const pInput = document.getElementById('input-prospect-name');
+    const dInput = document.getElementById('input-dealership-name');
+    try {
+      state.deal.prospectName = localStorage.getItem('dealership_cockpit_prospect_name') || '';
+      state.deal.dealershipName = localStorage.getItem('dealership_cockpit_dealership_name') || '';
+    } catch (e) {}
+
+    if (pInput) {
+      pInput.value = state.deal.prospectName;
+      pInput.addEventListener('input', () => {
+        state.deal.prospectName = pInput.value;
+        try { localStorage.setItem('dealership_cockpit_prospect_name', pInput.value); } catch (e) {}
+        updateTokensInDOM();
+      });
+    }
+    if (dInput) {
+      dInput.value = state.deal.dealershipName;
+      dInput.addEventListener('input', () => {
+        state.deal.dealershipName = dInput.value;
+        try { localStorage.setItem('dealership_cockpit_dealership_name', dInput.value); } catch (e) {}
+        updateTokensInDOM();
+      });
+    }
+    updateTokensInDOM();
+  }
+
+  function initDeckSync() {
+    try {
+      if ('BroadcastChannel' in window) {
+        state.deckSync.channel = new BroadcastChannel('cbf_dealership_sync');
+        state.deckSync.channel.addEventListener('message', (e) => {
+          if (e.data && e.data.type === 'cbf-pong') {
+            updateDeckSyncStatus(true);
+          }
+        });
+        state.deckSync.channel.postMessage({ type: 'cbf-ping' });
+      }
+    } catch (e) {}
+
+    const btnLaunch = document.getElementById('btn-launch-deck');
+    if (btnLaunch) {
+      btnLaunch.addEventListener('click', launchSyncedDeck);
+    }
+
+    const chkAuto = document.getElementById('chk-auto-sync');
+    if (chkAuto) {
+      chkAuto.checked = state.deckSync.autoSync;
+      chkAuto.addEventListener('change', () => {
+        state.deckSync.autoSync = chkAuto.checked;
+        if (state.deckSync.autoSync && state.mode === 'closer') {
+          syncMathToDeck();
+          const curSlides = getSlidesForBlock(state.blocks[state.activeBlockIndex]);
+          if (curSlides.length) syncSlideToDeck(curSlides[0]);
+        }
+      });
+    }
+  }
+
+  function setZenMode(enabled) {
+    state.isZenMode = !!enabled;
+    document.body.classList.toggle('zen-mode', state.isZenMode);
+    const btnZen = document.getElementById('btn-toggle-zen');
+    if (btnZen) btnZen.classList.toggle('active', state.isZenMode);
+  }
+
+  function toggleShortcutsModal(forceState) {
+    const modal = document.getElementById('shortcuts-modal');
+    if (!modal) return;
+    const show = typeof forceState === 'boolean' ? forceState : (modal.style.display === 'none' || !modal.style.display);
+    modal.style.display = show ? 'flex' : 'none';
   }
 
   // =========================================================================
@@ -1114,9 +1359,16 @@
     if (cockpitContainer) {
       cockpitContainer.classList.toggle('sidebar-collapsed', collapsed);
     }
+    if (!collapsed && state.isZenMode) {
+      setZenMode(false);
+    }
   }
 
   function toggleSidebar() {
+    if (state.isZenMode) {
+      setZenMode(false);
+      return;
+    }
     setSidebarCollapsed(!state.isSidebarCollapsed);
   }
 
@@ -1594,6 +1846,8 @@
   const inputMargin = document.getElementById('input-margin');
   const inputRecovered = document.getElementById('input-recovered');
   const hudMonthlyBleed = document.getElementById('hud-monthly-bleed');
+  const hudRecoveredRev = document.getElementById('hud-recovered-rev');
+  const hudDeclinedUnits = document.getElementById('hud-declined-units');
   const calcStatus = document.getElementById('calc-status');
 
   function calculateMath() {
@@ -1618,6 +1872,8 @@
     state.math.recoveredRevenue = recRevenue;
 
     if (hudMonthlyBleed) hudMonthlyBleed.textContent = formatRand(monthlyBleed);
+    if (hudRecoveredRev) hudRecoveredRev.textContent = formatRand(recRevenue);
+    if (hudDeclinedUnits) hudDeclinedUnits.textContent = declinedUnits;
 
     if (calcStatus) {
       calcStatus.textContent = 'SYNCING...';
@@ -1629,6 +1885,9 @@
     }
 
     updateTokensInDOM();
+    if (state.deckSync.autoSync) {
+      syncMathToDeck();
+    }
   }
 
   function updateTokensInDOM() {
@@ -1640,6 +1899,15 @@
     document.querySelectorAll('.token[data-token="annual_bleed"]').forEach(el => el.textContent = formatRand(state.math.annualBleed));
     document.querySelectorAll('.token[data-token="recovered_units"]').forEach(el => el.textContent = state.math.recoveredUnits);
     document.querySelectorAll('.token[data-token="recovered_revenue"]').forEach(el => el.textContent = formatRand(state.math.recoveredRevenue));
+
+    const pName = (state.deal && state.deal.prospectName && state.deal.prospectName.trim()) ? state.deal.prospectName.trim() : '';
+    const dName = (state.deal && state.deal.dealershipName && state.deal.dealershipName.trim()) ? state.deal.dealershipName.trim() : '';
+    document.querySelectorAll('.token[data-token="prospect_name"]').forEach(el => {
+      el.textContent = pName || el.getAttribute('data-default') || '[Name]';
+    });
+    document.querySelectorAll('.token[data-token="dealership_name"]').forEach(el => {
+      el.textContent = dName || el.getAttribute('data-default') || '[Dealership]';
+    });
   }
 
   if (inputApps) inputApps.addEventListener('input', calculateMath);
@@ -2629,14 +2897,53 @@
     }
   });
 
+  // Global Z (Zen Mode) and ? (Shortcuts Cheatsheet) hotkeys
+  window.addEventListener('keydown', (e) => {
+    const activeEl = document.activeElement;
+    if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) {
+      return;
+    }
+    if (e.key === 'Escape') {
+      toggleShortcutsModal(false);
+      return;
+    }
+    if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+    if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+      e.preventDefault();
+      toggleShortcutsModal();
+      return;
+    }
+    if ((e.key === 'z' || e.key === 'Z') && !state.isEditing) {
+      e.preventDefault();
+      setZenMode(!state.isZenMode);
+    }
+  });
+
   // =========================================================================
   // BOOTSTRAP INITIALIZATION
   // =========================================================================
   // Set initial font base (zoomed out at max level: 18px)
   document.documentElement.style.setProperty('--font-base', state.fontBasePx + 'px');
 
-  // Initialize F&I quick notes & email capture
+  // Initialize F&I quick notes, Deal Context, Deck Sync, Zen Mode & Shortcuts
   initFniNotes();
+  initDealContext();
+  initDeckSync();
+
+  const btnToggleZen = document.getElementById('btn-toggle-zen');
+  if (btnToggleZen) {
+    btnToggleZen.addEventListener('click', () => setZenMode(!state.isZenMode));
+  }
+  const btnToggleShortcuts = document.getElementById('btn-toggle-shortcuts');
+  const btnCloseShortcuts = document.getElementById('btn-close-shortcuts');
+  const shortcutsModalEl = document.getElementById('shortcuts-modal');
+  if (btnToggleShortcuts) btnToggleShortcuts.addEventListener('click', () => toggleShortcutsModal());
+  if (btnCloseShortcuts) btnCloseShortcuts.addEventListener('click', () => toggleShortcutsModal(false));
+  if (shortcutsModalEl) {
+    shortcutsModalEl.addEventListener('click', (e) => {
+      if (e.target === shortcutsModalEl) toggleShortcutsModal(false);
+    });
+  }
 
   // Check URL query parameters for direct deep-linking (e.g. ?mode=cbfleads&submode=closer)
   const urlParams = new URLSearchParams(window.location.search);

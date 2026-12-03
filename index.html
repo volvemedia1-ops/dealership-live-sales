@@ -161,7 +161,9 @@
           <button class="btn-ctrl btn-ritual-toggle coldcall-only-feature" id="btn-toggle-ritual" title="Pre-Flight Mental Ritual (R)">Ritual [R]</button>
           <button class="btn-ctrl" id="btn-font-down" title="Decrease Font Size">-</button>
           <button class="btn-ctrl" id="btn-font-up" title="Increase Font Size">+</button>
+          <button class="btn-ctrl btn-zen-toggle" id="btn-toggle-zen" title="Zen Focus Mode (Z)">Zen [Z]</button>
           <button class="btn-ctrl btn-edit-toggle" id="btn-toggle-edit" title="Edit Script Directly (E)">Edit [E]</button>
+          <button class="btn-ctrl" id="btn-toggle-shortcuts" title="Keyboard Shortcuts (?)">?</button>
 
         </div>
       </div>
@@ -255,11 +257,38 @@
         </div>
       </div>
 
+      <!-- DEAL CONTEXT (LIVE NAME & DEALERSHIP INTERPOLATION) -->
+      <div class="calc-card" id="deal-context-card">
+        <div class="calc-title">
+          <span>Deal Context</span>
+          <span class="deal-ctx-hint">Live [Name] Fill</span>
+        </div>
+        <div class="deal-ctx-grid">
+          <div class="calc-group">
+            <label class="calc-label" for="input-prospect-name">Prospect / DP</label>
+            <input type="text" id="input-prospect-name" class="calc-input" placeholder="e.g. Sarah" autocomplete="off">
+          </div>
+          <div class="calc-group">
+            <label class="calc-label" for="input-dealership-name">Dealership</label>
+            <input type="text" id="input-dealership-name" class="calc-input" placeholder="e.g. Motique Cars" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
       <!-- REACTIVE BLEED CALCULATOR (CLOSER MEETING MODE ONLY) -->
       <div class="calc-card closer-only-feature" id="calc-card">
         <div class="calc-title">
           <span>Live Bleed Math</span>
           <span id="calc-status" style="font-size: 10px; color: var(--color-green);">SYNCED</span>
+        </div>
+
+        <div class="deck-sync-bar">
+          <button type="button" class="btn-launch-deck" id="btn-launch-deck" title="Open Dealership Pitch Deck synced to this Cockpit">📺 Launch Deck</button>
+          <label class="deck-autosync-label" title="Auto-advance Pitch Deck slides & math as you step through beats">
+            <input type="checkbox" id="chk-auto-sync" checked>
+            <span>Auto-Sync</span>
+          </label>
+          <span class="deck-sync-status" id="deck-sync-status">○ Stand-by</span>
         </div>
 
         <div class="calc-group">
@@ -283,8 +312,13 @@
         </div>
 
         <div class="calc-bleed-summary">
-          <div class="calc-bleed-text">MONTHLY FLOOR BLEED:</div>
+          <div class="calc-bleed-text">MONTHLY FLOOR BLEED (<span id="hud-declined-units">25</span> DECLINES):</div>
           <div class="calc-bleed-val" id="hud-monthly-bleed">R 500 000</div>
+        </div>
+
+        <div class="calc-gain-summary">
+          <div class="calc-gain-text">RECOVERED GROSS / MO:</div>
+          <div class="calc-gain-val" id="hud-recovered-rev">R 100 000</div>
         </div>
       </div>
 
@@ -298,6 +332,7 @@
         <div class="fni-notes-header">
           <span class="fni-notes-label">📝 F&amp;I Notes &amp; Email</span>
           <div class="fni-notes-actions">
+            <button class="btn-notes-tool btn-copy-recap" id="btn-copy-recap" title="Copy structured post-call recap (prospect, math, objections & notes)">✨ Recap</button>
             <button class="btn-notes-tool" id="btn-copy-notes" title="Copy notes to clipboard">📋 Copy</button>
             <button class="btn-notes-tool" id="btn-clear-notes" title="Clear notes">✕ Clear</button>
           </div>
@@ -393,7 +428,31 @@
 
   </div>
 
-  <script src="script_data.js?v=6.2.4"></script>
-  <script src="app.js?v=6.2.3"></script>
+  <!-- KEYBOARD SHORTCUTS CHEATSHEET MODAL (?) -->
+  <div id="shortcuts-modal" class="mode-modal-overlay" style="display: none;">
+    <div class="mode-modal-card shortcuts-modal-card">
+      <div class="shortcuts-head">
+        <h2>Cockpit Keyboard Shortcuts</h2>
+        <button class="obj-slot-close" id="btn-close-shortcuts" title="Close (Esc)">&times;</button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-row"><kbd>&rarr; / &darr; / J</kbd><span>Next script beat</span></div>
+        <div class="shortcut-row"><kbd>&larr; / &uarr; / K</kbd><span>Previous script beat</span></div>
+        <div class="shortcut-row"><kbd>Space</kbd><span>Start / Pause timer</span></div>
+        <div class="shortcut-row"><kbd>R + R</kbd><span>Reset timer</span></div>
+        <div class="shortcut-row"><kbd>1 / 2 / 3</kbd><span>Jump phase or CBF mode</span></div>
+        <div class="shortcut-row"><kbd>Z</kbd><span>Toggle Zen Focus Mode</span></div>
+        <div class="shortcut-row"><kbd>[</kbd><span>Collapse / expand sidebar</span></div>
+        <div class="shortcut-row"><kbd>E</kbd><span>Toggle inline script editor</span></div>
+        <div class="shortcut-row"><kbd>M</kbd><span>Switch workspace</span></div>
+        <div class="shortcut-row"><kbd>D / F / M / T / C</kbd><span>Closer objection battlecards</span></div>
+        <div class="shortcut-row"><kbd>?</kbd><span>Open / close shortcuts</span></div>
+        <div class="shortcut-row"><kbd>Esc</kbd><span>Dismiss popup / modal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script_data.js?v=6.6"></script>
+  <script src="app.js?v=6.6"></script>
 </body>
 </html>
